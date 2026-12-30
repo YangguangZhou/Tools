@@ -1212,5 +1212,20 @@
     ],
     "url": "https://hey.jerryz.com.cn/",
     "mine": true
+  },
+  {
+    "id": "85",
+    "title": "Prism",
+    "description": "在浏览器中对比 JSON 翻译文件，检查缺失键、空文案和占位符差异，并用多语言示例检查放大后的按钮文字是否被截断",
+    "icon": "fas fa-language",
+    "tags": [
+      "前端开发",
+      "国际化",
+      "无障碍",
+      "JSON",
+      "测试"
+    ],
+    "url": "https://thamaraiselvans2005.github.io/prism/",
+    "mine": false
   }
 ]
