@@ -35,9 +35,6 @@
           <i class="fas fa-tag"></i> {{ tag }}
         </span>
       </div>
-      <div class="views">
-        <i class="fas fa-eye"></i> 访问量: {{ project.views }}
-      </div>
     </div>
     <transition name="fade">
       <div
@@ -68,8 +65,6 @@
 </template>
 
 <script>
-import axios from "axios";
-
 export default {
   name: "ProjectBlock",
   props: ["project"],
@@ -108,19 +103,6 @@ export default {
     }
   },
   methods: {
-    async incrementCounter() {
-      const url = "https://counter-sever.jerryz.com.cn/counter";
-      const name = "tools-" + this.project.id;
-      // console.log('Incrementing counter for:', name); // For debugging
-      await axios.post(url, { name });
-      // It seems `this.views++` was removed, but project.views is passed as prop.
-      // To reflect view changes immediately, we might need to emit an event or handle state differently.
-      // For now, assuming the parent list re-fetches or this is handled.
-      // If project is an object, this.project.views++ might work if it's not strictly uni-directional flow.
-      if (this.project && typeof this.project.views !== 'undefined') {
-        this.project.views++;
-      }
-    },
     isFontAwesomeIcon(icon) {
       return icon.startsWith("fa");
     },
@@ -129,20 +111,16 @@ export default {
       event.preventDefault();
       this.$emit("tag-clicked", tag);
     },
-    async goToProjectUrl() {
+    goToProjectUrl() {
       this.showPreview = false;
       clearTimeout(this.cardHoverTimeout);
       clearTimeout(this.previewHideTimeout);
-      await this.incrementCounter();
-      this.$nextTick(() => {
-        window.location.href = this.project.url;
-      });
+      window.location.href = this.project.url;
     },
     openInNewTab(event) {
       this.showPreview = false;
       clearTimeout(this.cardHoverTimeout);
       clearTimeout(this.previewHideTimeout);
-      this.incrementCounter();
       event.stopPropagation();
       window.open(this.project.url, "_blank");
     },
@@ -222,9 +200,6 @@ export default {
       clearTimeout(this.previewHideTimeout); // Clear any existing hide timeout
       this.previewHideTimeout = setTimeout(() => {
         if (!this.isMouseOverCard && !this.isMouseOverPreview) {
-          if (this.showPreview) {
-            this.incrementCounter(); // Increment views when preview is hidden
-          }
           this.showPreview = false;
         }
       }, 100); // A small delay to allow mouse to move between card and preview
@@ -337,18 +312,6 @@ img.project-image {
   color: white;
   transform: scale(1.05);
   box-shadow: 0 3px 8px rgba(59, 130, 246, 0.3);
-}
-
-.views {
-  margin-top: 10px;  /* 减少与标签的距离，原为15px */
-  font-size: 14px;
-  color: #6b7280;
-  text-align: center;
-}
-
-.views i {
-  margin-right: 5px;
-  color: #3b82f6;
 }
 
 @media (max-width: 768px) {

@@ -24,7 +24,6 @@
             >
               <option value="recommended">推荐排序</option>
               <option value="random">随机排序</option>
-              <option value="views">按访问量排序</option>
             </select>
             <i class="fas fa-sort sort-icon"></i>
           </div>
@@ -48,12 +47,6 @@
           </div>
         </div>
       </div>
-    </div>
-    <div class="counter">
-      <i class="fas fa-eye"></i> <span id="busuanzi_value_page_pv"><i class="fas fa-spinner fa-spin"></i></span>
-      Views |
-      <i class="fas fa-user"></i> <span id="busuanzi_value_site_uv"><i class="fas fa-spinner fa-spin"></i></span>
-      Viewers
     </div>
     <div class="copyright">
       <p>点击项目可以直接跳转到对应的网站</p>
@@ -103,16 +96,9 @@
     async created() {
       try {
         const projectsResponse = await axios.get("./projects.json");
-        // 初始化项目，并为每个项目设置默认 views 为 0
-        this.originalProjects = projectsResponse.data.map(project => ({
-          ...project,
-          views: 0 
-        }));
-        
-        this.sortProjects(); // 根据初始数据（views为0）进行排序
-        this.isLoading = false; // 先显示卡片
-        
-        this.loadProjectViews(); // 然后异步加载真实访问量
+        this.originalProjects = projectsResponse.data;
+        this.sortProjects();
+        this.isLoading = false;
       } catch (error) {
         console.error("Error loading initial project data:", error);
         this.isLoading = false; // 即使出错也停止加载状态
@@ -137,36 +123,6 @@
       },
     },
     methods: {
-      async loadProjectViews() {
-        try {
-          const viewsResponse = await axios.get("https://counter-sever.jerryz.com.cn/json");
-          const viewsData = viewsResponse.data;
-          
-          const viewsMap = new Map();
-          viewsData.forEach(item => {
-            viewsMap.set(item.name, item.times);
-          });
-
-          let viewsUpdated = false;
-          this.originalProjects.forEach(project => {
-            const projectKey = `tools-${project.id}`;
-            if (viewsMap.has(projectKey)) {
-              const newViews = viewsMap.get(projectKey);
-              if (project.views !== newViews) {
-                project.views = newViews;
-                viewsUpdated = true;
-              }
-            }
-          });
-
-          // 如果访问量有更新，并且当前是按访问量排序，则重新排序
-          if (viewsUpdated) {
-            this.sortProjects(); 
-          }
-        } catch (error) {
-          console.error("Error loading project views:", error);
-        }
-      },
       tagClicked(tag) {
         this.searchText = tag;
       },
@@ -174,12 +130,7 @@
         let sortedProjects = [...this.originalProjects]; // 从原始数据创建副本进行排序
         if (this.sortMethod === "random") {
           this.projects = shuffle(sortedProjects);
-        } 
-          else if (this.sortMethod === "views") {
-          sortedProjects.sort((a, b) => b.views - a.views);
-          this.projects = sortedProjects;
-        } 
-        else { // 'recommended' or any other default
+        } else {
           sortedProjects.sort((a, b) => (b.recommended || 0) - (a.recommended || 0));
           this.projects = sortedProjects;
         }
@@ -371,26 +322,6 @@
   
   .copyright a:hover {
     color: #3b82f6;
-  }
-  
-  .counter {
-    text-align: center;
-    margin: 20px 0;
-    color: #6b7280;
-    font-size: 16px;
-    background: #fff;
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  
-  .counter i {
-    color: #3b82f6;
-    margin-right: 5px;
   }
   
   .sort-container {

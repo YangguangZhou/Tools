@@ -6,7 +6,6 @@
   <a href="https://github.com/YangguangZhou/Tools/blob/master/LICENSE"><img src="https://img.shields.io/github/license/YangguangZhou/Tools?color=ff69b4&logo=github&style=flat-square" alt="license"></a>
   <a href="https://github.com/YangguangZhou/Tools/commits"><img src="https://img.shields.io/github/last-commit/YangguangZhou/Tools?color=orange&logo=github&style=flat-square" alt="last-commit"></a>
   <a href="https://github.com/YangguangZhou/Tools/issues"><img src="https://img.shields.io/github/issues/YangguangZhou/Tools?color=purple&logo=github&style=flat-square" alt="issues"></a>
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=YangguangZhou.Tools&style=flat-square" alt="visitors"/>
 </p>
 
 <p align="center">
